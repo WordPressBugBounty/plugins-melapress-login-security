@@ -5,7 +5,7 @@ License URI: http://www.gnu.org/licenses/gpl.html
 Requires at least: 5.5
 Tested up to: 7.1
 Tags: brute force, login, limit logins, limit login attempts, login security
-Stable tag: 2.4.2
+Stable tag: 2.4.3
 Requires PHP: 8.0
 
 Enforce WordPress login and password security policies to protect user accounts and prevent unauthorized logins.
@@ -62,7 +62,7 @@ Easily meet GDPR requirements by adding a GDPR consent notice to the login page.
 
 Discovered suspicious behavior? Reset all users’ passwords with just one click and regain instant control.
 
-## Upgrade to Melapress Login Security Premium and get even more benefits.
+## Upgrade to Melapress Login Security and get even more benefits.
 
 The premium edition of Melapress Login Security comes bundled with even more features, which enable you to take your WordPress website login security to the next level. Disable inactive WordPress user accounts and force passwords to be reset once accounts have been unlocked. Inactive accounts can be managed within a single dashboard for increased efficiency and faster response times. Moreover, you can set accounts to be locked out after a number of failed login attempts and customize the duration and method of unlocking them.
 
@@ -205,23 +205,52 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 == Changelog ==
 
+= 2.4.3 (2026-11-11) =
+
+ * **Functionality & plugin improvements**
+
+	 *  Added a dismissible Black Friday banner, scheduled to appear from November 17th through December 1st.
+	 *  Updated the 2FA installation check in security policies to detect both Free and Premium editions of WP 2FA, preventing the Free version from being installed alongside an existing Premium installation.
+
+ * **Bug fixes**
+
+	 *  Corrected the security question prompt shown when changing an email address, which incorrectly included mls_email_change_security_answer.
+	 *  Fixed a fatal error in the inactive users background process that could occur when a queued user had been deleted.
+
+= 2.4.2.1 (2026-10-08) =
+
+ * **New features & functionality**
+
+	 *  Added a new Simultaneous login sessions alert policy, allowing administrators to enable email notifications to users when their account is logged in from multiple devices.
+
+ * **Functionality & plugin improvements**
+
+	 *  Updated the Freemius SDK to version 2.13.5.
+
+ * **Bug fixes**
+
+	 *  Fixed an issue where disconnecting a Freemius license and switching to an EDD license could leave premium features available without a valid license.
+	 *  Fixed the "subsite could not be activated" notice missing the link to contact support.
+	 *  Fixed the multiple sessions email being sent to all users without a way to turn it off. It is now only sent when the new Simultaneous login sessions alert policy is enabled.
+	 *  Fixed saving the settings resetting email template options that were not shown on the page.
+
 = 2.4.2 (2026-09-17) =
 
  * **Functionality & plugin improvements**
 
-	 *  Improved the policy enforcement so users with expired passwords or users required to reset their password on first login cannot continue with an active session before completing the required password action.
+	 *  Improved Premium policy enforcement so users with expired passwords or users required to reset their password on first login cannot continue with an active session before completing the required password action.
 	 *  Admin notices from other Melapress plugins are now shown on Melapress Login Security pages.
 	 *  The Locked Users table is now always displayed. When no users are locked, it shows a clear empty-state message.
 	 *  Updated the Policies page labels and organization. Security questions are now listed under **User account and session policies**.
-	 *  Updated the Locked Users help text in the Free edition.
+	 *  Updated the Free edition Locked Users help text
 	 *  Updated the Locked Users search help text to clarify that searches include usernames, email addresses, display names, and user IDs.
 
  * **Bug fixes**
 
 	 *  Fixed memory exhaustion during REST API requests authenticated with Application Passwords
-	 *  Fixed an issue where a `user_id` value of `-1`, meaning no selected user, was incorrectly converted to user ID `1` and could apply the wrong role policy.
+	 *  Fixed an issue in Premium where a `user_id` value of `-1`, meaning no selected user, was incorrectly converted to user ID `1` and could apply the wrong role policy.
 	 *  Fixed a rendering issue that hid third-party form checkboxes on the **Forms & Placements** page.
-	 *  Fixed Locked Users searches so numeric terms also match usernames, email addresses, and display names, in addition to exact user IDs.
+	 *  Fixed Premium Locked Users searches so numeric terms also match usernames, email addresses, and display names, in addition to exact user IDs.
 	 *  Fixed manual locks not being enforced for users or roles excluded from other policies.
 	 *  Fixed a fatal error caused by an undefined `wp_salt()` function during temporary login token migration after an upgrade.
 	 *  Fixed an issue where the first manually locked user could not be unlocked until another locked user was unlocked.
