@@ -29,6 +29,7 @@
                 "coenjacobs/mozart": "Easily wrap this library with your own prefix, to prevent collisions when multiple plugins use this library"
             },
             "time": "2024-02-28T13:39:06+00:00",
+            "published-time": "2024-02-28T13:41:49+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
